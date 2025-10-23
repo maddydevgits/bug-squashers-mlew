@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - Smart Hair Comb</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .analysis-card {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .metric-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    <!-- Header -->
+    <header class="bg-white/10 backdrop-blur-md border-b border-white/20">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </div>
+                    <h1 class="text-2xl font-bold text-white">Smart Hair Comb</h1>
+                </div>
+                <nav class="hidden md:flex space-x-4">
+                    <a href="/" class="text-white/80 hover:text-white transition-colors">Home</a>
+                    <a href="/about" class="text-white/80 hover:text-white transition-colors">About</a>
+                    <a href="/tips" class="text-white/80 hover:text-white transition-colors">Tips</a>
+                    <a href="/faq" class="text-white/80 hover:text-white transition-colors">FAQ</a>
+                    <a href="/contact" class="text-white/80 hover:text-white transition-colors">Contact</a>
+                    <a href="/analytics" class="text-white font-semibold">Analytics</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="max-w-7xl mx-auto">
+            <!-- Hero Section -->
+            <div class="analysis-card rounded-2xl p-8 mb-8 text-center">
+                <h2 class="text-4xl font-bold text-white mb-4">Analytics & Reports</h2>
+                <p class="text-white/90 text-lg leading-relaxed">
+                    Detailed insights into your hair care journey and progress
+                </p>
+            </div>
+
+            <!-- Key Metrics -->
+            <div class="grid md:grid-cols-4 gap-6 mb-8">
+                <div class="metric-card analysis-card rounded-xl p-6 text-center">
+                    <div class="w-12 h-12 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white">24</h3>
+                    <p class="text-white/70 text-sm">Total Analyses</p>
+                    <p class="text-green-400 text-xs mt-1">+12% this month</p>
+                </div>
+                <div class="metric-card analysis-card rounded-xl p-6 text-center">
+                    <div class="w-12 h-12 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white">85%</h3>
+                    <p class="text-white/70 text-sm">Overall Health</p>
+                    <p class="text-green-400 text-xs mt-1">+8% improvement</p>
+                </div>
+                <div class="metric-card analysis-card rounded-xl p-6 text-center">
+                    <div class="w-12 h-12 bg-purple-500/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white">7</h3>
+                    <p class="text-white/70 text-sm">Day Streak</p>
+                    <p class="text-blue-400 text-xs mt-1">Personal best!</p>
+                </div>
+                <div class="metric-card analysis-card rounded-xl p-6 text-center">
+                    <div class="w-12 h-12 bg-orange-500/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <svg class="w-6 h-6 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white">12</h3>
+                    <p class="text-white/70 text-sm">Goals Achieved</p>
+                    <p class="text-orange-400 text-xs mt-1">80% success rate</p>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="grid lg:grid-cols-2 gap-8 mb-8">
+                <!-- Hair Health Trend -->
+                <div class="analysis-card rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold text-white mb-6">📈 Hair Health Trend</h3>
+                    <div class="h-64">
+                        <canvas id="hairHealthChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Scalp Condition Distribution -->
+                <div class="analysis-card rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold text-white mb-6">🥧 Scalp Condition Distribution</h3>
+                    <div class="h-64">
+                        <canvas id="scalpChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Analysis Table -->
+            <div class="analysis-card rounded-2xl p-8 mb-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-2xl font-bold text-white">📊 Analysis History</h3>
+                    <div class="flex space-x-2">
+                        <button class="bg-blue-500/20 hover:bg-blue-500/30 text-blue-300 px-4 py-2 rounded-lg font-semibold transition-all duration-200">
+                            Export PDF
+                        </button>
+                        <button class="bg-green-500/20 hover:bg-green-500/30 text-green-300 px-4 py-2 rounded-lg font-semibold transition-all duration-200">
+                            Export CSV
+                        </button>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-white">
+                        <thead>
+                            <tr class="border-b border-white/20">
+                                <th class="text-left py-3 px-4">Date</th>
+                                <th class="text-left py-3 px-4">Hair Type</th>
+                                <th class="text-left py-3 px-4">Scalp Condition</th>
+                                <th class="text-left py-3 px-4">Confidence</th>
+                                <th class="text-left py-3 px-4">Recommendation</th>
+                                <th class="text-left py-3 px-4">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-white/10">
+                                <td class="py-3 px-4">2024-01-15</td>
+                                <td class="py-3 px-4">
+                                    <span class="bg-blue-500/20 text-blue-300 px-2 py-1 rounded text-sm">Medium Hair</span>
+                                </td>
+                                <td class="py-3 px-4">
+                                    <span class="bg-green-500/20 text-green-300 px-2 py-1 rounded text-sm">Without Dandruff</span>
+                                </td>
+                                <td class="py-3 px-4">85%</td>
+                                <td class="py-3 px-4">Daily Hair Care</td>
+                                <td class="py-3 px-4">
+                                    <button class="text-blue-300 hover:text-blue-200 transition-colors">View</button>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-white/10">
+                                <td class="py-3 px-4">2024-01-13</td>
+                                <td class="py-3 px-4">
+                                    <span class="bg-purple-500/20 text-purple-300 px-2 py-1 rounded text-sm">Thick Hair</span>
+                                </td>
+                                <td class="py-3 px-4">
+                                    <span class="bg-yellow-500/20 text-yellow-300 px-2 py-1 rounded text-sm">Medium Dandruff</span>
+                                </td>
+                                <td class="py-3 px-4">72%</td>
+                                <td class="py-3 px-4">Medical Care</td>
+                                <td class="py-3 px-4">
+                                    <button class="text-blue-300 hover:text-blue-200 transition-colors">View</button>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-white/10">
+                                <td class="py-3 px-4">2024-01-10</td>
+                                <td class="py-3 px-4">
+                                    <span class="bg-orange-500/20 text-orange-300 px-2 py-1 rounded text-sm">Thin Hair</span>
+                                </td>
+                                <td class="py-3 px-4">
+                                    <span class="bg-red-500/20 text-red-300 px-2 py-1 rounded text-sm">Severe Dandruff</span>
+                                </td>
+                                <td class="py-3 px-4">68%</td>
+                                <td class="py-3 px-4">Medical Care</td>
+                                <td class="py-3 px-4">
+                                    <button class="text-blue-300 hover:text-blue-200 transition-colors">View</button>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-white/10">
+                                <td class="py-3 px-4">2024-01-08</td>
+                                <td class="py-3 px-4">
+                                    <span class="bg-blue-500/20 text-blue-300 px-2 py-1 rounded text-sm">Medium Hair</span>
+                                </td>
+                                <td class="py-3 px-4">
+                                    <span class="bg-green-500/20 text-green-300 px-2 py-1 rounded text-sm">Without Dandruff</span>
+                                </td>
+                                <td class="py-3 px-4">78%</td>
+                                <td class="py-3 px-4">Natural Care</td>
+                                <td class="py-3 px-4">
+                                    <button class="text-blue-300 hover:text-blue-200 transition-colors">View</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4">2024-01-05</td>
+                                <td class="py-3 px-4">
+                                    <span class="bg-purple-500/20 text-purple-300 px-2 py-1 rounded text-sm">Thick Hair</span>
+                                </td>
+                                <td class="py-3 px-4">
+                                    <span class="bg-yellow-500/20 text-yellow-300 px-2 py-1 rounded text-sm">Medium Dandruff</span>
+                                </td>
+                                <td class="py-3 px-4">75%</td>
+                                <td class="py-3 px-4">Serum Care</td>
+                                <td class="py-3 px-4">
+                                    <button class="text-blue-300 hover:text-blue-200 transition-colors">View</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Progress Insights -->
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <!-- Improvement Areas -->
+                <div class="analysis-card rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold text-white mb-6">🎯 Areas of Improvement</h3>
+                    <div class="space-y-4">
+                        <div class="bg-white/5 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="text-white font-semibold">Scalp Health</h4>
+                                <span class="text-green-400 text-sm font-semibold">+15%</span>
+                            </div>
+                            <div class="w-full bg-white/20 rounded-full h-2">
+                                <div class="bg-green-400 h-2 rounded-full" style="width: 75%"></div>
+                            </div>
+                            <p class="text-white/70 text-sm mt-2">Significant improvement in dandruff reduction</p>
+                        </div>
+                        <div class="bg-white/5 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="text-white font-semibold">Hair Thickness</h4>
+                                <span class="text-blue-400 text-sm font-semibold">+8%</span>
+                            </div>
+                            <div class="w-full bg-white/20 rounded-full h-2">
+                                <div class="bg-blue-400 h-2 rounded-full" style="width: 60%"></div>
+                            </div>
+                            <p class="text-white/70 text-sm mt-2">Gradual improvement in hair density</p>
+                        </div>
+                        <div class="bg-white/5 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="text-white font-semibold">Routine Consistency</h4>
+                                <span class="text-purple-400 text-sm font-semibold">+12%</span>
+                            </div>
+                            <div class="w-full bg-white/20 rounded-full h-2">
+                                <div class="bg-purple-400 h-2 rounded-full" style="width: 90%"></div>
+                            </div>
+                            <p class="text-white/70 text-sm mt-2">Excellent adherence to recommended routine</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommendations Summary -->
+                <div class="analysis-card rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold text-white mb-6">💡 Recommendation Summary</h3>
+                    <div class="space-y-4">
+                        <div class="bg-blue-500/10 rounded-lg p-4 border border-blue-500/20">
+                            <h4 class="text-blue-300 font-semibold mb-2">Most Effective</h4>
+                            <p class="text-white/90 text-sm">Daily Hair Care Routine - 85% success rate</p>
+                        </div>
+                        <div class="bg-green-500/10 rounded-lg p-4 border border-green-500/20">
+                            <h4 class="text-green-300 font-semibold mb-2">Recently Tried</h4>
+                            <p class="text-white/90 text-sm">Medical Shampoo Care - 72% confidence</p>
+                        </div>
+                        <div class="bg-purple-500/10 rounded-lg p-4 border border-purple-500/20">
+                            <h4 class="text-purple-300 font-semibold mb-2">Next Steps</h4>
+                            <p class="text-white/90 text-sm">Continue current routine, consider serum treatment</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Professional Report -->
+            <div class="analysis-card rounded-2xl p-8">
+                <h3 class="text-2xl font-bold text-white mb-6">📋 Professional Report</h3>
+                <div class="bg-white/5 rounded-lg p-6 mb-6">
+                    <h4 class="text-white font-semibold mb-4">Executive Summary</h4>
+                    <p class="text-white/90 leading-relaxed mb-4">
+                        Based on 24 analyses over the past 3 months, your hair health has shown consistent improvement. 
+                        The scalp condition has improved significantly, with dandruff reduction being the most notable achievement. 
+                        Hair thickness shows gradual improvement, indicating effective treatment protocols.
+                    </p>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="text-white font-semibold mb-2">Key Achievements:</h5>
+                            <ul class="text-white/90 text-sm space-y-1">
+                                <li>• 85% reduction in dandruff severity</li>
+                                <li>• Consistent routine adherence</li>
+                                <li>• Improved hair texture and shine</li>
+                                <li>• Reduced scalp irritation</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-semibold mb-2">Recommendations:</h5>
+                            <ul class="text-white/90 text-sm space-y-1">
+                                <li>• Continue current treatment protocol</li>
+                                <li>• Consider professional consultation</li>
+                                <li>• Monitor seasonal changes</li>
+                                <li>• Maintain consistent routine</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <button class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-200 mr-4">
+                        Generate Full Report
+                    </button>
+                    <button class="bg-white/20 hover:bg-white/30 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-200">
+                        Share with Professional
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white/10 backdrop-blur-md border-t border-white/20 mt-16">
+        <div class="container mx-auto px-4 py-8">
+            <div class="text-center text-white/80">
+                <p>&copy; 2024 Smart Hair Comb. All rights reserved.</p>
+                <div class="mt-4 space-x-4">
+                    <a href="/privacy" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="/terms" class="hover:text-white transition-colors">Terms of Service</a>
+                    <a href="/contact" class="hover:text-white transition-colors">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Charts
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hair Health Trend Chart
+            const hairCtx = document.getElementById('hairHealthChart').getContext('2d');
+            new Chart(hairCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6', 'Week 7', 'Week 8'],
+                    datasets: [{
+                        label: 'Hair Health Score',
+                        data: [65, 68, 72, 70, 75, 78, 82, 85],
+                        borderColor: 'rgb(59, 130, 246)',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }, {
+                        label: 'Scalp Health Score',
+                        data: [60, 63, 67, 65, 70, 73, 76, 78],
+                        borderColor: 'rgb(16, 185, 129)',
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: 'white'
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: {
+                                color: 'white'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            }
+                        },
+                        y: {
+                            ticks: {
+                                color: 'white'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Scalp Condition Distribution Chart
+            const scalpCtx = document.getElementById('scalpChart').getContext('2d');
+            new Chart(scalpCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Without Dandruff', 'Medium Dandruff', 'Severe Dandruff'],
+                    datasets: [{
+                        data: [45, 35, 20],
+                        backgroundColor: [
+                            'rgba(16, 185, 129, 0.8)',
+                            'rgba(245, 158, 11, 0.8)',
+                            'rgba(239, 68, 68, 0.8)'
+                        ],
+                        borderColor: [
+                            'rgb(16, 185, 129)',
+                            'rgb(245, 158, 11)',
+                            'rgb(239, 68, 68)'
+                        ],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: 'white'
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

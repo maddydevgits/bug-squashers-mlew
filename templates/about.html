@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Smart Hair Comb</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .analysis-card {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    <!-- Header -->
+    <header class="bg-white/10 backdrop-blur-md border-b border-white/20">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </div>
+                    <h1 class="text-2xl font-bold text-white">Smart Hair Comb</h1>
+                </div>
+                <nav class="flex space-x-4">
+                    <a href="/" class="text-white/80 hover:text-white transition-colors">Home</a>
+                    <a href="/about" class="text-white font-semibold">About</a>
+                    <a href="/tips" class="text-white/80 hover:text-white transition-colors">Tips</a>
+                    <a href="/faq" class="text-white/80 hover:text-white transition-colors">FAQ</a>
+                    <a href="/contact" class="text-white/80 hover:text-white transition-colors">Contact</a>
+                    <a href="/dashboard" class="text-white/80 hover:text-white transition-colors">Dashboard</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="max-w-4xl mx-auto">
+            <!-- Hero Section -->
+            <div class="analysis-card rounded-2xl p-8 mb-8 text-center">
+                <h2 class="text-4xl font-bold text-white mb-4">About Smart Hair Comb</h2>
+                <p class="text-white/90 text-lg leading-relaxed">
+                    Revolutionizing hair care through AI-powered analysis and personalized recommendations
+                </p>
+            </div>
+
+            <!-- Technology Section -->
+            <div class="analysis-card rounded-2xl p-8 mb-8">
+                <h3 class="text-2xl font-bold text-white mb-6">🤖 AI Technology</h3>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-xl font-semibold text-white mb-4">Teachable Machine Integration</h4>
+                        <p class="text-white/90 mb-4">
+                            Our AI model is trained using Google's Teachable Machine platform, allowing us to create 
+                            a specialized hair and scalp analysis system. The model can identify:
+                        </p>
+                        <ul class="text-white/90 space-y-2">
+                            <li>• Severe Dandruff</li>
+                            <li>• Medium Dandruff</li>
+                            <li>• Without Dandruff</li>
+                            <li>• Thin Hair</li>
+                            <li>• Medium Hair</li>
+                            <li>• Thick Hair</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-semibold text-white mb-4">OpenAI Integration</h4>
+                        <p class="text-white/90 mb-4">
+                            We use OpenAI's GPT models to generate personalized hair care recommendations based on 
+                            your analysis results. Each recommendation is tailored to your specific hair condition.
+                        </p>
+                        <div class="bg-white/10 rounded-lg p-4">
+                            <h5 class="text-white font-semibold mb-2">Recommendation Categories:</h5>
+                            <div class="grid grid-cols-2 gap-2 text-sm text-white/90">
+                                <div>• Daily Hair Care</div>
+                                <div>• Natural Care</div>
+                                <div>• Serum Care</div>
+                                <div>• Shampoo Care</div>
+                                <div>• Medical Care</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How It Works Section -->
+            <div class="analysis-card rounded-2xl p-8 mb-8">
+                <h3 class="text-2xl font-bold text-white mb-6">⚡ How It Works</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl">📸</span>
+                        </div>
+                        <h4 class="text-lg font-semibold text-white mb-2">1. Capture</h4>
+                        <p class="text-white/90 text-sm">
+                            Upload an image or use your camera to capture your hair and scalp
+                        </p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl">🔍</span>
+                        </div>
+                        <h4 class="text-lg font-semibold text-white mb-2">2. Analyze</h4>
+                        <p class="text-white/90 text-sm">
+                            Our AI analyzes your hair condition and provides confidence percentages
+                        </p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-purple-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl">💡</span>
+                        </div>
+                        <h4 class="text-lg font-semibold text-white mb-2">3. Recommend</h4>
+                        <p class="text-white/90 text-sm">
+                            Get personalized recommendations based on your specific hair needs
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="analysis-card rounded-2xl p-8 mb-8">
+                <h3 class="text-2xl font-bold text-white mb-6">✨ Key Features</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-6 h-6 bg-green-500/20 rounded-full flex items-center justify-center mt-1">
+                                <svg class="w-4 h-4 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold">Real-time Analysis</h4>
+                                <p class="text-white/90 text-sm">Instant hair and scalp analysis using your device camera</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-6 h-6 bg-green-500/20 rounded-full flex items-center justify-center mt-1">
+                                <svg class="w-4 h-4 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold">Personalized Recommendations</h4>
+                                <p class="text-white/90 text-sm">AI-generated advice tailored to your specific hair condition</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-6 h-6 bg-green-500/20 rounded-full flex items-center justify-center mt-1">
+                                <svg class="w-4 h-4 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold">Multiple Care Categories</h4>
+                                <p class="text-white/90 text-sm">Choose from daily, natural, serum, shampoo, or medical care approaches</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-6 h-6 bg-green-500/20 rounded-full flex items-center justify-center mt-1">
+                                <svg class="w-4 h-4 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold">Analysis History</h4>
+                                <p class="text-white/90 text-sm">Track your hair care journey over time</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-6 h-6 bg-green-500/20 rounded-full flex items-center justify-center mt-1">
+                                <svg class="w-4 h-4 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold">Privacy Focused</h4>
+                                <p class="text-white/90 text-sm">Your images are processed securely and not stored permanently</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="w-6 h-6 bg-green-500/20 rounded-full flex items-center justify-center mt-1">
+                                <svg class="w-4 h-4 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold">Cross-Platform</h4>
+                                <p class="text-white/90 text-sm">Works on desktop, tablet, and mobile devices</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mission Section -->
+            <div class="analysis-card rounded-2xl p-8 mb-8">
+                <h3 class="text-2xl font-bold text-white mb-6">🎯 Our Mission</h3>
+                <div class="text-center">
+                    <p class="text-white/90 text-lg leading-relaxed mb-6">
+                        We believe that everyone deserves access to personalized hair care advice. 
+                        By combining cutting-edge AI technology with expert knowledge, we're making 
+                        professional hair analysis accessible to everyone, everywhere.
+                    </p>
+                    <div class="bg-white/10 rounded-lg p-6">
+                        <h4 class="text-white font-semibold text-lg mb-3">Our Vision</h4>
+                        <p class="text-white/90">
+                            To revolutionize hair care by providing instant, accurate, and personalized 
+                            recommendations that help people achieve their best hair health.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technology Stack -->
+            <div class="analysis-card rounded-2xl p-8">
+                <h3 class="text-2xl font-bold text-white mb-6">🛠️ Technology Stack</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="text-center">
+                        <h4 class="text-white font-semibold mb-3">Frontend</h4>
+                        <div class="space-y-2 text-white/90 text-sm">
+                            <div>• HTML5 & CSS3</div>
+                            <div>• Tailwind CSS</div>
+                            <div>• JavaScript (ES6+)</div>
+                            <div>• TensorFlow.js</div>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h4 class="text-white font-semibold mb-3">Backend</h4>
+                        <div class="space-y-2 text-white/90 text-sm">
+                            <div>• Python Flask</div>
+                            <div>• MongoDB</div>
+                            <div>• OpenAI API</div>
+                            <div>• Pillow (Image Processing)</div>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h4 class="text-white font-semibold mb-3">AI/ML</h4>
+                        <div class="space-y-2 text-white/90 text-sm">
+                            <div>• Teachable Machine</div>
+                            <div>• TensorFlow.js</div>
+                            <div>• OpenAI GPT</div>
+                            <div>• Computer Vision</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white/10 backdrop-blur-md border-t border-white/20 mt-16">
+        <div class="container mx-auto px-4 py-8">
+            <div class="text-center text-white/80">
+                <p>&copy; 2024 Smart Hair Comb. All rights reserved.</p>
+                <div class="mt-4 space-x-4">
+                    <a href="/privacy" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="/terms" class="hover:text-white transition-colors">Terms of Service</a>
+                    <a href="/contact" class="hover:text-white transition-colors">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

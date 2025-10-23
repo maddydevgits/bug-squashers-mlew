@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant - Smart Hair Comb</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .analysis-card {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .chat-container {
+            height: 500px;
+            overflow-y: auto;
+        }
+        .chat-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        .chat-container::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+        }
+        .chat-container::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 3px;
+        }
+        .message {
+            animation: fadeInUp 0.3s ease-out;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .typing-indicator {
+            display: none;
+        }
+        .typing-indicator.active {
+            display: block;
+        }
+        .typing-dots {
+            display: inline-block;
+        }
+        .typing-dots::after {
+            content: '';
+            animation: typing 1.5s infinite;
+        }
+        @keyframes typing {
+            0%, 20% { content: ''; }
+            40% { content: '.'; }
+            60% { content: '..'; }
+            80%, 100% { content: '...'; }
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    <!-- Header -->
+    <header class="bg-white/10 backdrop-blur-md border-b border-white/20">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </div>
+                    <h1 class="text-2xl font-bold text-white">Smart Hair Comb</h1>
+                </div>
+                <nav class="hidden md:flex space-x-4">
+                    <a href="/" class="text-white/80 hover:text-white transition-colors">Home</a>
+                    <a href="/about" class="text-white/80 hover:text-white transition-colors">About</a>
+                    <a href="/tips" class="text-white/80 hover:text-white transition-colors">Tips</a>
+                    <a href="/faq" class="text-white/80 hover:text-white transition-colors">FAQ</a>
+                    <a href="/contact" class="text-white/80 hover:text-white transition-colors">Contact</a>
+                    <a href="/chatbot" class="text-white font-semibold">AI Assistant</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="max-w-4xl mx-auto">
+            <!-- Hero Section -->
+            <div class="analysis-card rounded-2xl p-8 mb-8 text-center">
+                <h2 class="text-4xl font-bold text-white mb-4">AI Hair Care Assistant</h2>
+                <p class="text-white/90 text-lg leading-relaxed">
+                    Ask me anything about hair care, scalp health, and personalized recommendations
+                </p>
+            </div>
+
+            <!-- Chat Interface -->
+            <div class="analysis-card rounded-2xl p-6">
+                <!-- Chat Header -->
+                <div class="flex items-center space-x-3 mb-6 pb-4 border-b border-white/20">
+                    <div class="w-12 h-12 bg-blue-500/20 rounded-full flex items-center justify-center">
+                        <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-white font-bold text-lg">Hair Care Expert</h3>
+                        <p class="text-white/70 text-sm">Online • Ready to help</p>
+                    </div>
+                    <div class="ml-auto">
+                        <button id="clearChatBtn" class="bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-lg transition-all duration-200 text-sm">
+                            Clear Chat
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chat Messages -->
+                <div id="chatContainer" class="chat-container mb-6 space-y-4">
+                    <!-- Welcome Message -->
+                    <div class="message flex items-start space-x-3">
+                        <div class="w-8 h-8 bg-blue-500/20 rounded-full flex items-center justify-center flex-shrink-0">
+                            <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                            </svg>
+                        </div>
+                        <div class="bg-white/10 rounded-lg p-4 max-w-3xl">
+                            <p class="text-white/90">
+                                👋 Hello! I'm your AI Hair Care Assistant. I can help you with:
+                            </p>
+                            <ul class="text-white/80 text-sm mt-2 space-y-1">
+                                <li>• Hair care tips and routines</li>
+                                <li>• Scalp health advice</li>
+                                <li>• Product recommendations</li>
+                                <li>• Understanding your analysis results</li>
+                                <li>• Troubleshooting hair problems</li>
+                            </ul>
+                            <p class="text-white/80 text-sm mt-2">What would you like to know?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Typing Indicator -->
+                <div id="typingIndicator" class="typing-indicator flex items-start space-x-3 mb-4">
+                    <div class="w-8 h-8 bg-blue-500/20 rounded-full flex items-center justify-center flex-shrink-0">
+                        <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                        </svg>
+                    </div>
+                    <div class="bg-white/10 rounded-lg p-4">
+                        <p class="text-white/70 typing-dots">AI is typing</p>
+                    </div>
+                </div>
+
+                <!-- Chat Input -->
+                <div class="flex space-x-3">
+                    <input type="text" id="messageInput" 
+                           class="flex-1 px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/60 focus:outline-none focus:border-white/40"
+                           placeholder="Ask me anything about hair care..."
+                           maxlength="500">
+                    <button id="sendBtn" 
+                            class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed">
+                        Send
+                    </button>
+                </div>
+                <p class="text-white/60 text-xs mt-2">Press Enter to send • Maximum 500 characters</p>
+            </div>
+
+            <!-- Quick Questions -->
+            <div class="analysis-card rounded-2xl p-8 mt-8">
+                <h3 class="text-2xl font-bold text-white mb-6">💡 Quick Questions</h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <button class="quick-question bg-white/5 hover:bg-white/10 border border-white/20 rounded-lg p-4 text-left transition-all duration-200">
+                        <h4 class="text-white font-semibold mb-2">How often should I wash my hair?</h4>
+                        <p class="text-white/70 text-sm">Get personalized washing frequency advice</p>
+                    </button>
+                    <button class="quick-question bg-white/5 hover:bg-white/10 border border-white/20 rounded-lg p-4 text-left transition-all duration-200">
+                        <h4 class="text-white font-semibold mb-2">What causes dandruff?</h4>
+                        <p class="text-white/70 text-sm">Learn about dandruff causes and prevention</p>
+                    </button>
+                    <button class="quick-question bg-white/5 hover:bg-white/10 border border-white/20 rounded-lg p-4 text-left transition-all duration-200">
+                        <h4 class="text-white font-semibold mb-2">Best products for thin hair?</h4>
+                        <p class="text-white/70 text-sm">Product recommendations for thin hair</p>
+                    </button>
+                    <button class="quick-question bg-white/5 hover:bg-white/10 border border-white/20 rounded-lg p-4 text-left transition-all duration-200">
+                        <h4 class="text-white font-semibold mb-2">How to promote hair growth?</h4>
+                        <p class="text-white/70 text-sm">Natural and professional growth tips</p>
+                    </button>
+                    <button class="quick-question bg-white/5 hover:bg-white/10 border border-white/20 rounded-lg p-4 text-left transition-all duration-200">
+                        <h4 class="text-white font-semibold mb-2">Scalp care routine?</h4>
+                        <p class="text-white/70 text-sm">Complete scalp health routine</p>
+                    </button>
+                    <button class="quick-question bg-white/5 hover:bg-white/10 border border-white/20 rounded-lg p-4 text-left transition-all duration-200">
+                        <h4 class="text-white font-semibold mb-2">Hair loss prevention?</h4>
+                        <p class="text-white/70 text-sm">Tips to prevent hair loss</p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- AI Capabilities -->
+            <div class="analysis-card rounded-2xl p-8 mt-8">
+                <h3 class="text-2xl font-bold text-white mb-6">🤖 AI Assistant Capabilities</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                            </svg>
+                        </div>
+                        <h4 class="text-white font-semibold mb-2">Expert Knowledge</h4>
+                        <p class="text-white/90 text-sm">Access to comprehensive hair care and dermatology knowledge</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h4 class="text-white font-semibold mb-2">Instant Responses</h4>
+                        <p class="text-white/90 text-sm">Get immediate answers to your hair care questions</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-purple-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                            </svg>
+                        </div>
+                        <h4 class="text-white font-semibold mb-2">Personalized Advice</h4>
+                        <p class="text-white/90 text-sm">Tailored recommendations based on your specific needs</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white/10 backdrop-blur-md border-t border-white/20 mt-16">
+        <div class="container mx-auto px-4 py-8">
+            <div class="text-center text-white/80">
+                <p>&copy; 2024 Smart Hair Comb. All rights reserved.</p>
+                <div class="mt-4 space-x-4">
+                    <a href="/privacy" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="/terms" class="hover:text-white transition-colors">Terms of Service</a>
+                    <a href="/contact" class="hover:text-white transition-colors">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Chat functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatContainer = document.getElementById('chatContainer');
+            const messageInput = document.getElementById('messageInput');
+            const sendBtn = document.getElementById('sendBtn');
+            const typingIndicator = document.getElementById('typingIndicator');
+            const clearChatBtn = document.getElementById('clearChatBtn');
+            const quickQuestions = document.querySelectorAll('.quick-question');
+
+            // Send message function
+            async function sendMessage(message) {
+                if (!message.trim()) return;
+
+                // Add user message to chat
+                addMessage(message, 'user');
+                
+                // Clear input and disable send button
+                messageInput.value = '';
+                sendBtn.disabled = true;
+                
+                // Show typing indicator
+                showTypingIndicator();
+
+                try {
+                    // Send to backend
+                    const response = await fetch('/chat', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ message: message })
+                    });
+
+                    const data = await response.json();
+                    
+                    // Hide typing indicator
+                    hideTypingIndicator();
+                    
+                    if (data.success) {
+                        // Add AI response to chat
+                        addMessage(data.response, 'ai');
+                    } else {
+                        addMessage('Sorry, I encountered an error. Please try again.', 'ai');
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    hideTypingIndicator();
+                    addMessage('Sorry, I\'m having trouble connecting. Please try again.', 'ai');
+                } finally {
+                    sendBtn.disabled = false;
+                    messageInput.focus();
+                }
+            }
+
+            // Add message to chat
+            function addMessage(content, sender) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message flex items-start space-x-3';
+                
+                if (sender === 'user') {
+                    messageDiv.innerHTML = `
+                        <div class="ml-auto max-w-3xl">
+                            <div class="bg-blue-500/20 rounded-lg p-4">
+                                <p class="text-white/90">${escapeHtml(content)}</p>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    messageDiv.innerHTML = `
+                        <div class="w-8 h-8 bg-blue-500/20 rounded-full flex items-center justify-center flex-shrink-0">
+                            <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                            </svg>
+                        </div>
+                        <div class="bg-white/10 rounded-lg p-4 max-w-3xl">
+                            <p class="text-white/90">${formatResponse(content)}</p>
+                        </div>
+                    `;
+                }
+                
+                chatContainer.appendChild(messageDiv);
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }
+
+            // Format AI response
+            function formatResponse(text) {
+                return escapeHtml(text)
+                    .replace(/\n\n/g, '</p><p class="mt-2">')
+                    .replace(/\n/g, '<br>')
+                    .replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-semibold">$1</strong>')
+                    .replace(/\*(.*?)\*/g, '<em class="text-white/80">$1</em>');
+            }
+
+            // Escape HTML
+            function escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+
+            // Show typing indicator
+            function showTypingIndicator() {
+                typingIndicator.classList.add('active');
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }
+
+            // Hide typing indicator
+            function hideTypingIndicator() {
+                typingIndicator.classList.remove('active');
+            }
+
+            // Event listeners
+            sendBtn.addEventListener('click', () => {
+                const message = messageInput.value.trim();
+                if (message) {
+                    sendMessage(message);
+                }
+            });
+
+            messageInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    const message = messageInput.value.trim();
+                    if (message) {
+                        sendMessage(message);
+                    }
+                }
+            });
+
+            // Quick questions
+            quickQuestions.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const question = btn.querySelector('h4').textContent;
+                    sendMessage(question);
+                });
+            });
+
+            // Clear chat
+            clearChatBtn.addEventListener('click', () => {
+                const messages = chatContainer.querySelectorAll('.message');
+                messages.forEach(msg => {
+                    if (!msg.querySelector('.bg-white/10')) {
+                        msg.remove();
+                    }
+                });
+            });
+
+            // Focus input on load
+            messageInput.focus();
+        });
+    </script>
+</body>
+</html>

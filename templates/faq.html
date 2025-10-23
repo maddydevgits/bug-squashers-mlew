@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - Smart Hair Comb</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .analysis-card {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .faq-item {
+            transition: all 0.3s ease;
+        }
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        .faq-content.active {
+            max-height: 500px;
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    <!-- Header -->
+    <header class="bg-white/10 backdrop-blur-md border-b border-white/20">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </div>
+                    <h1 class="text-2xl font-bold text-white">Smart Hair Comb</h1>
+                </div>
+                <nav class="flex space-x-4">
+                    <a href="/" class="text-white/80 hover:text-white transition-colors">Home</a>
+                    <a href="/about" class="text-white/80 hover:text-white transition-colors">About</a>
+                    <a href="/tips" class="text-white/80 hover:text-white transition-colors">Tips</a>
+                    <a href="/faq" class="text-white font-semibold">FAQ</a>
+                    <a href="/contact" class="text-white/80 hover:text-white transition-colors">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="max-w-4xl mx-auto">
+            <!-- Hero Section -->
+            <div class="analysis-card rounded-2xl p-8 mb-8 text-center">
+                <h2 class="text-4xl font-bold text-white mb-4">Frequently Asked Questions</h2>
+                <p class="text-white/90 text-lg leading-relaxed">
+                    Find answers to common questions about Smart Hair Comb
+                </p>
+            </div>
+
+            <!-- FAQ Sections -->
+            <div class="space-y-6">
+                <!-- Getting Started -->
+                <div class="analysis-card rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold text-white mb-6">🚀 Getting Started</h3>
+                    <div class="space-y-4">
+                        <div class="faq-item bg-white/5 rounded-lg">
+                            <button class="faq-question w-full text-left p-4 flex items-center justify-between text-white font-semibold hover:bg-white/10 transition-colors">
+                                <span>How do I use Smart Hair Comb?</span>
+                                <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div class="faq-content px-4 pb-4">
+                                <p class="text-white/90">
+                                    Simply upload a clear image of your hair and scalp, or use your device's camera. 
+                                    Click "Analyze" to get instant AI-powered analysis, then choose from different 
+                                    recommendation categories (Daily, Natural, Serum, Shampoo, or Medical care).
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item bg-white/5 rounded-lg">
+                            <button class="faq-question w-full text-left p-4 flex items-center justify-between text-white font-semibold hover:bg-white/10 transition-colors">
+                                <span>What browsers are supported?</span>
+                                <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div class="faq-content px-4 pb-4">
+                                <p class="text-white/90">
+                                    Smart Hair Comb works best on Chrome, Firefox, Safari, and Edge browsers. 
+                                    Camera features require HTTPS or localhost for security reasons. 
+                                    Internet Explorer is not supported.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item bg-white/5 rounded-lg">
+                            <button class="faq-question w-full text-left p-4 flex items-center justify-between text-white font-semibold hover:bg-white/10 transition-colors">
+                                <span>Do I need to create an account?</span>
+                                <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div class="faq-content px-4 pb-4">
+                                <p class="text-white/90">
+                                    No account is required! You can use Smart Hair Comb immediately. 
+                                    However, creating an account allows you to save your analysis history 
+                                    and track your hair care progress over time.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Camera & Analysis -->
+                <div class="analysis-card rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold text-white mb-6">📸 Camera & Analysis</h3>
+                    <div class="space-y-4">
+                        <div class="faq-item bg-white/5 rounded-lg">
+                            <button class="faq-question w-full text-left p-4 flex items-center justify-between text-white font-semibold hover:bg-white/10 transition-colors">
+                                <span>Why can't I access my camera?</span>
+                                <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div class="faq-content px-4 pb-4">
+                                <p class="text-white/90">
+                                    Camera access requires HTTPS or localhost. If you're on HTTP, please use image upload instead. 
+                                    Also, make sure to allow camera permissions when prompted by your browser. 
+                                    Try refreshing the page and clicking "Allow" when asked for camera access.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item bg-white/5 rounded-lg">
+                            <button class="faq-question w-full text-left p-4 flex items-center justify-between text-white font-semibold hover:bg-white/10 transition-colors">
+                                <span>What makes a good hair photo for analysis?</span>
+                                <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div class="faq-content px-4 pb-4">
+                                <p class="text-white/90">
+                                    For best results, use good lighting, ensure your hair and scalp are clearly visible, 
+                                    and avoid shadows. The photo should show your hair texture and scalp condition. 
+                                    Avoid blurry or dark images.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item bg-white/5 rounded-lg">
+                            <button class="faq-question w-full text-left p-4 flex items-center justify-between text-white font-semibold hover:bg-white/10 transition-colors">
+                                <span>How accurate is the AI analysis?</span>
+                                <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div class="faq-content px-4 pb-4">
+                                <p class="text-white/90">
+                                    Our AI model is trained on thousands of hair images and provides confidence percentages 
+                                    for each classification. While highly accurate, it's designed for guidance and should 
+                                    not replace professional medical advice for serious scalp conditions.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommendations -->
+                <div class="analysis-card rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold text-white mb-6">💡 Recommendations</h3>
+                    <div class="space-y-4">
+                        <div class="faq-item bg-white/5 rounded-lg">
+                            <button class="faq-question w-full text-left p-4 flex items-center justify-between text-white font-semibold hover:bg-white/10 transition-colors">
+                                <span>What are the different recommendation categories?</span>
+                                <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div class="faq-content px-4 pb-4">
+                                <p class="text-white/90 mb-3">We offer five specialized recommendation categories:</p>
+                                <ul class="text-white/90 space-y-1 ml-4">
+                                    <li>• <strong>Daily Hair Care:</strong> Comprehensive daily routines and maintenance</li>
+                                    <li>• <strong>Natural Care:</strong> Organic and DIY solutions</li>
+                                    <li>• <strong>Serum Care:</strong> Targeted treatments and professional serums</li>
+                                    <li>• <strong>Shampoo Care:</strong> Cleansing-focused recommendations</li>
+                                    <li>• <strong>Medical Care:</strong> Professional medical-grade solutions</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="faq-item bg-white/5 rounded-lg">
+                            <button class="faq-question w-full text-left p-4 flex items-center justify-between text-white font-semibold hover:bg-white/10 transition-colors">
+                                <span>Are the recommendations personalized?</span>
+                                <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div class="faq-content px-4 pb-4">
+                                <p class="text-white/90">
+                                    Yes! Each recommendation is generated based on your specific analysis results, 
+                                    including your hair type, scalp condition, and confidence levels. The AI considers 
+                                    your unique situation to provide tailored advice.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item bg-white/5 rounded-lg">
+                            <button class="faq-question w-full text-left p-4 flex items-center justify-between text-white font-semibold hover:bg-white/10 transition-colors">
+                                <span>Should I follow all recommendations?</span>
+                                <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div class="faq-content px-4 pb-4">
+                                <p class="text-white/90">
+                                    Our recommendations are for guidance only. Always consult with a dermatologist or 
+                                    hair care professional for serious scalp conditions. Consider your allergies, 
+                                    skin sensitivity, and existing medical conditions before trying new products or treatments.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Privacy & Security -->
+                <div class="analysis-card rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold text-white mb-6">🔒 Privacy & Security</h3>
+                    <div class="space-y-4">
+                        <div class="faq-item bg-white/5 rounded-lg">
+                            <button class="faq-question w-full text-left p-4 flex items-center justify-between text-white font-semibold hover:bg-white/10 transition-colors">
+                                <span>Is my data secure and private?</span>
+                                <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div class="faq-content px-4 pb-4">
+                                <p class="text-white/90">
+                                    Yes, we prioritize your privacy. Images are processed securely and not stored permanently. 
+                                    Analysis results are encrypted and only used to generate your recommendations. 
+                                    We don't share your personal data with third parties.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item bg-white/5 rounded-lg">
+                            <button class="faq-question w-full text-left p-4 flex items-center justify-between text-white font-semibold hover:bg-white/10 transition-colors">
+                                <span>How long is my analysis data stored?</span>
+                                <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div class="faq-content px-4 pb-4">
+                                <p class="text-white/90">
+                                    Analysis results are stored for 30 days to allow you to view your history. 
+                                    Images are processed in real-time and not stored. You can request data deletion 
+                                    at any time through our contact form.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item bg-white/5 rounded-lg">
+                            <button class="faq-question w-full text-left p-4 flex items-center justify-between text-white font-semibold hover:bg-white/10 transition-colors">
+                                <span>Do you use cookies?</span>
+                                <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div class="faq-content px-4 pb-4">
+                                <p class="text-white/90">
+                                    We use minimal cookies for functionality (like remembering your preferences) 
+                                    and analytics to improve our service. No personal data is collected through cookies. 
+                                    You can disable cookies in your browser settings.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Troubleshooting -->
+                <div class="analysis-card rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold text-white mb-6">🔧 Troubleshooting</h3>
+                    <div class="space-y-4">
+                        <div class="faq-item bg-white/5 rounded-lg">
+                            <button class="faq-question w-full text-left p-4 flex items-center justify-between text-white font-semibold hover:bg-white/10 transition-colors">
+                                <span>The analysis seems incorrect. What should I do?</span>
+                                <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div class="faq-content px-4 pb-4">
+                                <p class="text-white/90">
+                                    Try taking a new photo with better lighting and clearer visibility of your hair and scalp. 
+                                    If the issue persists, the AI might be having difficulty with your specific hair type. 
+                                    Consider consulting a professional for a second opinion.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item bg-white/5 rounded-lg">
+                            <button class="faq-question w-full text-left p-4 flex items-center justify-between text-white font-semibold hover:bg-white/10 transition-colors">
+                                <span>The page is loading slowly or not responding</span>
+                                <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div class="faq-content px-4 pb-4">
+                                <p class="text-white/90">
+                                    Check your internet connection and try refreshing the page. Clear your browser cache 
+                                    and cookies. If the problem continues, try using a different browser or device. 
+                                    Contact us if the issue persists.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item bg-white/5 rounded-lg">
+                            <button class="faq-question w-full text-left p-4 flex items-center justify-between text-white font-semibold hover:bg-white/10 transition-colors">
+                                <span>I'm getting an error message</span>
+                                <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div class="faq-content px-4 pb-4">
+                                <p class="text-white/90">
+                                    Note the specific error message and try refreshing the page. If the error continues, 
+                                    please contact our support team with the error details. We'll help you resolve the issue quickly.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Support -->
+            <div class="analysis-card rounded-2xl p-8 mt-8 text-center">
+                <h3 class="text-2xl font-bold text-white mb-4">Still Have Questions?</h3>
+                <p class="text-white/90 mb-6">
+                    Can't find the answer you're looking for? Our support team is here to help!
+                </p>
+                <a href="/contact" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-200 inline-block">
+                    Contact Support
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white/10 backdrop-blur-md border-t border-white/20 mt-16">
+        <div class="container mx-auto px-4 py-8">
+            <div class="text-center text-white/80">
+                <p>&copy; 2024 Smart Hair Comb. All rights reserved.</p>
+                <div class="mt-4 space-x-4">
+                    <a href="/privacy" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="/terms" class="hover:text-white transition-colors">Terms of Service</a>
+                    <a href="/contact" class="hover:text-white transition-colors">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Toggle Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    const content = this.nextElementSibling;
+                    const icon = this.querySelector('svg');
+                    
+                    // Close all other FAQs
+                    faqQuestions.forEach(otherQuestion => {
+                        if (otherQuestion !== this) {
+                            const otherContent = otherQuestion.nextElementSibling;
+                            const otherIcon = otherQuestion.querySelector('svg');
+                            otherContent.classList.remove('active');
+                            otherIcon.style.transform = 'rotate(0deg)';
+                        }
+                    });
+                    
+                    // Toggle current FAQ
+                    content.classList.toggle('active');
+                    icon.style.transform = content.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hair Style Recommendations - Smart Hair Comb</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .analysis-card {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .style-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .style-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        .upload-area {
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        .upload-area.dragover {
+            border-color: rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .preview-image {
+            max-width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 0.5rem;
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    <!-- Header -->
+    <header class="bg-white/10 backdrop-blur-md border-b border-white/20">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </div>
+                    <h1 class="text-2xl font-bold text-white">Smart Hair Comb</h1>
+                </div>
+                <nav class="hidden md:flex space-x-4">
+                    <a href="/" class="text-white/80 hover:text-white transition-colors">Home</a>
+                    <a href="/about" class="text-white/80 hover:text-white transition-colors">About</a>
+                    <a href="/tips" class="text-white/80 hover:text-white transition-colors">Tips</a>
+                    <a href="/faq" class="text-white/80 hover:text-white transition-colors">FAQ</a>
+                    <a href="/contact" class="text-white/80 hover:text-white transition-colors">Contact</a>
+                    <a href="/hairstyles" class="text-white font-semibold">Hair Styles</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="max-w-6xl mx-auto">
+            <!-- Hero Section -->
+            <div class="analysis-card rounded-2xl p-8 mb-8 text-center">
+                <h2 class="text-4xl font-bold text-white mb-4">Hair Style Recommendations</h2>
+                <p class="text-white/90 text-lg leading-relaxed">
+                    Upload your photo and get personalized hair style suggestions based on your face shape and preferences
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Upload Section -->
+                <div class="analysis-card rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold text-white mb-6">📸 Upload Your Photo</h3>
+                    
+                    <!-- Upload Area -->
+                    <div id="uploadArea" class="upload-area rounded-xl p-8 text-center mb-6 cursor-pointer">
+                        <div id="uploadContent">
+                            <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                                </svg>
+                            </div>
+                            <h4 class="text-white font-semibold mb-2">Drop your photo here</h4>
+                            <p class="text-white/70 text-sm mb-4">or click to browse files</p>
+                            <p class="text-white/60 text-xs">Supports JPG, PNG, WEBP (Max 10MB)</p>
+                        </div>
+                        <input type="file" id="fileInput" accept="image/*" class="hidden">
+                    </div>
+
+                    <!-- Image Preview -->
+                    <div id="imagePreview" class="hidden mb-6">
+                        <img id="previewImg" class="preview-image mx-auto" alt="Preview">
+                        <div class="flex justify-center mt-4 space-x-2">
+                            <button id="removeImage" class="bg-red-500/20 hover:bg-red-500/30 text-red-300 px-4 py-2 rounded-lg transition-all duration-200">
+                                Remove Image
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Preferences Form -->
+                    <form id="styleForm" class="space-y-6">
+                        <div>
+                            <label for="faceShape" class="block text-white font-semibold mb-2">Face Shape</label>
+                            <select id="faceShape" name="faceShape" 
+                                    class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:border-white/40">
+                                <option value="">Select your face shape (optional)</option>
+                                <option value="oval">Oval</option>
+                                <option value="round">Round</option>
+                                <option value="square">Square</option>
+                                <option value="heart">Heart</option>
+                                <option value="diamond">Diamond</option>
+                                <option value="long">Long/Oblong</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="hairLength" class="block text-white font-semibold mb-2">Current Hair Length</label>
+                            <select id="hairLength" name="hairLength" 
+                                    class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:border-white/40">
+                                <option value="">Select hair length</option>
+                                <option value="short">Short (above shoulders)</option>
+                                <option value="medium">Medium (shoulder length)</option>
+                                <option value="long">Long (below shoulders)</option>
+                                <option value="very-long">Very Long (mid-back or longer)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="hairType" class="block text-white font-semibold mb-2">Hair Type</label>
+                            <select id="hairType" name="hairType" 
+                                    class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:border-white/40">
+                                <option value="">Select hair type</option>
+                                <option value="straight">Straight</option>
+                                <option value="wavy">Wavy</option>
+                                <option value="curly">Curly</option>
+                                <option value="coily">Coily/Kinky</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="stylePreference" class="block text-white font-semibold mb-2">Style Preference</label>
+                            <select id="stylePreference" name="stylePreference" 
+                                    class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:border-white/40">
+                                <option value="">Select style preference</option>
+                                <option value="professional">Professional/Corporate</option>
+                                <option value="casual">Casual/Everyday</option>
+                                <option value="elegant">Elegant/Formal</option>
+                                <option value="trendy">Trendy/Fashionable</option>
+                                <option value="low-maintenance">Low Maintenance</option>
+                                <option value="bold">Bold/Statement</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="customPrompt" class="block text-white font-semibold mb-2">Additional Preferences</label>
+                            <textarea id="customPrompt" name="customPrompt" rows="3" 
+                                      class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/60 focus:outline-none focus:border-white/40 resize-none"
+                                      placeholder="Describe any specific preferences, occasions, or styles you're interested in..."></textarea>
+                        </div>
+
+                        <button type="submit" id="generateBtn" 
+                                class="w-full bg-blue-500 hover:bg-blue-600 text-white py-3 px-6 rounded-lg font-semibold transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed">
+                            Generate Style Recommendations
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Results Section -->
+                <div class="analysis-card rounded-2xl p-8">
+                    <h3 class="text-2xl font-bold text-white mb-6">💇‍♀️ Style Recommendations</h3>
+                    
+                    <!-- Loading State -->
+                    <div id="loadingState" class="hidden text-center py-12">
+                        <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-white mb-4"></div>
+                        <p class="text-white/90">Analyzing your photo and generating recommendations...</p>
+                        <p class="text-white/70 text-sm mt-2">This may take a few moments</p>
+                    </div>
+
+                    <!-- Results -->
+                    <div id="resultsContainer" class="hidden">
+                        <div id="styleRecommendations" class="space-y-6">
+                            <!-- Recommendations will be populated here -->
+                        </div>
+                    </div>
+
+                    <!-- Initial State -->
+                    <div id="initialState" class="text-center py-12">
+                        <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-white/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </div>
+                        <h4 class="text-white font-semibold mb-2">Ready for Recommendations</h4>
+                        <p class="text-white/70 text-sm">Upload your photo and fill in your preferences to get personalized hair style suggestions</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Popular Styles Reference -->
+            <div class="analysis-card rounded-2xl p-8 mt-8">
+                <h3 class="text-2xl font-bold text-white mb-6">🌟 Popular Hair Styles</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="style-card bg-white/5 rounded-xl p-6">
+                        <div class="w-full h-32 bg-white/10 rounded-lg mb-4 overflow-hidden">
+                            <img src="/static/images/hairstyles/layered-bob.jpg" 
+                                 alt="Layered Bob" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="w-full h-full bg-white/10 flex items-center justify-center" style="display: none;">
+                                <span class="text-white/50 text-sm">Layered Bob</span>
+                            </div>
+                        </div>
+                        <h4 class="text-white font-semibold mb-2">Layered Bob</h4>
+                        <p class="text-white/90 text-sm mb-3">Perfect for oval and heart-shaped faces. Adds volume and movement.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-blue-500/20 text-blue-300 px-2 py-1 rounded text-xs">Professional</span>
+                            <span class="bg-green-500/20 text-green-300 px-2 py-1 rounded text-xs">Low Maintenance</span>
+                        </div>
+                    </div>
+                    <div class="style-card bg-white/5 rounded-xl p-6">
+                        <div class="w-full h-32 bg-white/10 rounded-lg mb-4 overflow-hidden">
+                            <img src="/static/images/hairstyles/long-layers.jpg" 
+                                 alt="Long Layers" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="w-full h-full bg-white/10 flex items-center justify-center" style="display: none;">
+                                <span class="text-white/50 text-sm">Long Layers</span>
+                            </div>
+                        </div>
+                        <h4 class="text-white font-semibold mb-2">Long Layers</h4>
+                        <p class="text-white/90 text-sm mb-3">Ideal for long faces. Creates softness and reduces length appearance.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-purple-500/20 text-purple-300 px-2 py-1 rounded text-xs">Elegant</span>
+                            <span class="bg-orange-500/20 text-orange-300 px-2 py-1 rounded text-xs">Versatile</span>
+                        </div>
+                    </div>
+                    <div class="style-card bg-white/5 rounded-xl p-6">
+                        <div class="w-full h-32 bg-white/10 rounded-lg mb-4 overflow-hidden">
+                            <img src="/static/images/hairstyles/pixie-cut.jpg" 
+                                 alt="Pixie Cut" 
+                                 class="w-full h-full object-cover"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="w-full h-full bg-white/10 flex items-center justify-center" style="display: none;">
+                                <span class="text-white/50 text-sm">Pixie Cut</span>
+                            </div>
+                        </div>
+                        <h4 class="text-white font-semibold mb-2">Pixie Cut</h4>
+                        <p class="text-white/90 text-sm mb-3">Bold choice for oval and heart faces. Low maintenance and chic.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-red-500/20 text-red-300 px-2 py-1 rounded text-xs">Bold</span>
+                            <span class="bg-green-500/20 text-green-300 px-2 py-1 rounded text-xs">Low Maintenance</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Face Shape Guide -->
+            <div class="analysis-card rounded-2xl p-8 mt-8">
+                <h3 class="text-2xl font-bold text-white mb-6">👤 Face Shape Guide</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white/5 rounded-lg p-4">
+                        <h4 class="text-white font-semibold mb-2">Oval Face</h4>
+                        <p class="text-white/90 text-sm mb-2">Balanced proportions, slightly longer than wide</p>
+                        <p class="text-white/70 text-xs">Best styles: Most styles work well, avoid styles that add height</p>
+                    </div>
+                    <div class="bg-white/5 rounded-lg p-4">
+                        <h4 class="text-white font-semibold mb-2">Round Face</h4>
+                        <p class="text-white/90 text-sm mb-2">Equal width and length, soft angles</p>
+                        <p class="text-white/70 text-xs">Best styles: Add height and length, avoid width</p>
+                    </div>
+                    <div class="bg-white/5 rounded-lg p-4">
+                        <h4 class="text-white font-semibold mb-2">Square Face</h4>
+                        <p class="text-white/90 text-sm mb-2">Strong jawline, equal width and length</p>
+                        <p class="text-white/70 text-xs">Best styles: Soften angles, add height</p>
+                    </div>
+                    <div class="bg-white/5 rounded-lg p-4">
+                        <h4 class="text-white font-semibold mb-2">Heart Face</h4>
+                        <p class="text-white/90 text-sm mb-2">Wide forehead, narrow chin</p>
+                        <p class="text-white/70 text-xs">Best styles: Add width at chin, minimize forehead</p>
+                    </div>
+                    <div class="bg-white/5 rounded-lg p-4">
+                        <h4 class="text-white font-semibold mb-2">Diamond Face</h4>
+                        <p class="text-white/90 text-sm mb-2">Wide cheekbones, narrow forehead and chin</p>
+                        <p class="text-white/70 text-xs">Best styles: Add width at forehead and chin</p>
+                    </div>
+                    <div class="bg-white/5 rounded-lg p-4">
+                        <h4 class="text-white font-semibold mb-2">Long Face</h4>
+                        <p class="text-white/90 text-sm mb-2">Longer than wide, straight sides</p>
+                        <p class="text-white/70 text-xs">Best styles: Add width, avoid length</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white/10 backdrop-blur-md border-t border-white/20 mt-16">
+        <div class="container mx-auto px-4 py-8">
+            <div class="text-center text-white/80">
+                <p>&copy; 2024 Smart Hair Comb. All rights reserved.</p>
+                <div class="mt-4 space-x-4">
+                    <a href="/privacy" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="/terms" class="hover:text-white transition-colors">Terms of Service</a>
+                    <a href="/contact" class="hover:text-white transition-colors">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Hair Style Recommendations functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fileInput');
+            const imagePreview = document.getElementById('imagePreview');
+            const previewImg = document.getElementById('previewImg');
+            const removeImage = document.getElementById('removeImage');
+            const styleForm = document.getElementById('styleForm');
+            const generateBtn = document.getElementById('generateBtn');
+            const loadingState = document.getElementById('loadingState');
+            const resultsContainer = document.getElementById('resultsContainer');
+            const initialState = document.getElementById('initialState');
+            const styleRecommendations = document.getElementById('styleRecommendations');
+
+            let uploadedImage = null;
+
+            // File upload handling
+            uploadArea.addEventListener('click', () => fileInput.click());
+            uploadArea.addEventListener('dragover', handleDragOver);
+            uploadArea.addEventListener('dragleave', handleDragLeave);
+            uploadArea.addEventListener('drop', handleDrop);
+            fileInput.addEventListener('change', handleFileSelect);
+
+            function handleDragOver(e) {
+                e.preventDefault();
+                uploadArea.classList.add('dragover');
+            }
+
+            function handleDragLeave(e) {
+                e.preventDefault();
+                uploadArea.classList.remove('dragover');
+            }
+
+            function handleDrop(e) {
+                e.preventDefault();
+                uploadArea.classList.remove('dragover');
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    processFile(files[0]);
+                }
+            }
+
+            function handleFileSelect(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    processFile(file);
+                }
+            }
+
+            function processFile(file) {
+                if (!file.type.startsWith('image/')) {
+                    alert('Please select an image file.');
+                    return;
+                }
+
+                if (file.size > 10 * 1024 * 1024) {
+                    alert('File size must be less than 10MB.');
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    uploadedImage = e.target.result;
+                    previewImg.src = uploadedImage;
+                    imagePreview.classList.remove('hidden');
+                    document.getElementById('uploadContent').classList.add('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
+
+            removeImage.addEventListener('click', () => {
+                uploadedImage = null;
+                previewImg.src = '';
+                imagePreview.classList.add('hidden');
+                document.getElementById('uploadContent').classList.remove('hidden');
+                fileInput.value = '';
+            });
+
+            // Form submission
+            styleForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+
+                if (!uploadedImage) {
+                    alert('Please upload a photo first.');
+                    return;
+                }
+
+                const formData = new FormData(styleForm);
+                const preferences = {
+                    faceShape: formData.get('faceShape'),
+                    hairLength: formData.get('hairLength'),
+                    hairType: formData.get('hairType'),
+                    stylePreference: formData.get('stylePreference'),
+                    customPrompt: formData.get('customPrompt')
+                };
+
+                // Show loading state
+                loadingState.classList.remove('hidden');
+                resultsContainer.classList.add('hidden');
+                initialState.classList.add('hidden');
+                generateBtn.disabled = true;
+
+                try {
+                    const response = await fetch('/hairstyle-recommendations', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            image: uploadedImage,
+                            preferences: preferences
+                        })
+                    });
+
+                    const data = await response.json();
+
+                    if (data.success) {
+                        displayRecommendations(data.recommendations);
+                    } else {
+                        throw new Error(data.error || 'Failed to generate recommendations');
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('Failed to generate recommendations. Please try again.');
+                } finally {
+                    loadingState.classList.add('hidden');
+                    generateBtn.disabled = false;
+                }
+            });
+
+            function displayRecommendations(recommendations) {
+                styleRecommendations.innerHTML = '';
+
+                recommendations.forEach((rec, index) => {
+                    const recDiv = document.createElement('div');
+                    recDiv.className = 'style-card bg-white/5 rounded-xl p-6';
+                    recDiv.innerHTML = `
+                        <div class="flex items-start justify-between mb-4">
+                            <h4 class="text-white font-bold text-lg">${rec.name}</h4>
+                            <span class="bg-blue-500/20 text-blue-300 px-2 py-1 rounded text-sm">${rec.confidence}% Match</span>
+                        </div>
+                        <div class="w-full h-48 bg-white/10 rounded-lg mb-4 flex items-center justify-center overflow-hidden">
+                            <img src="${rec.imageUrl || '/static/images/hairstyles/' + rec.name.toLowerCase().replace(/\s+/g, '-') + '.jpg'}" 
+                                 alt="${rec.name}" 
+                                 class="w-full h-full object-cover rounded-lg"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="w-full h-full bg-white/10 rounded-lg flex items-center justify-center" style="display: none;">
+                                <div class="text-center">
+                                    <svg class="w-12 h-12 text-white/50 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                                    </svg>
+                                    <span class="text-white/50 text-sm">Style Preview</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-white/90 text-sm mb-4">${rec.description}</p>
+                        <div class="mb-4">
+                            <h5 class="text-white font-semibold mb-2">Why this style works for you:</h5>
+                            <ul class="text-white/80 text-sm space-y-1">
+                                ${rec.reasons.map(reason => `<li>• ${reason}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <div class="mb-4">
+                            <h5 class="text-white font-semibold mb-2">Styling Tips:</h5>
+                            <p class="text-white/80 text-sm">${rec.stylingTips}</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            ${rec.tags.map(tag => `<span class="bg-white/10 text-white/80 px-2 py-1 rounded text-xs">${tag}</span>`).join('')}
+                        </div>
+                    `;
+                    styleRecommendations.appendChild(recDiv);
+                });
+
+                resultsContainer.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

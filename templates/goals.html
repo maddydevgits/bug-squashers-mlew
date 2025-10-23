@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goals - Smart Hair Comb</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .analysis-card {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .goal-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .goal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    <!-- Header -->
+    <header class="bg-white/10 backdrop-blur-md border-b border-white/20">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </div>
+                    <h1 class="text-2xl font-bold text-white">Smart Hair Comb</h1>
+                </div>
+                <nav class="hidden md:flex space-x-4">
+                    <a href="/" class="text-white/80 hover:text-white transition-colors">Home</a>
+                    <a href="/about" class="text-white/80 hover:text-white transition-colors">About</a>
+                    <a href="/tips" class="text-white/80 hover:text-white transition-colors">Tips</a>
+                    <a href="/faq" class="text-white/80 hover:text-white transition-colors">FAQ</a>
+                    <a href="/contact" class="text-white/80 hover:text-white transition-colors">Contact</a>
+                    <a href="/goals" class="text-white font-semibold">Goals</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="max-w-6xl mx-auto">
+            <!-- Hero Section -->
+            <div class="analysis-card rounded-2xl p-8 mb-8 text-center">
+                <h2 class="text-4xl font-bold text-white mb-4">Hair Care Goals</h2>
+                <p class="text-white/90 text-lg leading-relaxed">
+                    Set, track, and achieve your hair care objectives
+                </p>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="grid md:grid-cols-4 gap-6 mb-8">
+                <div class="analysis-card rounded-xl p-6 text-center">
+                    <div class="w-12 h-12 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white">5</h3>
+                    <p class="text-white/70 text-sm">Active Goals</p>
+                </div>
+                <div class="analysis-card rounded-xl p-6 text-center">
+                    <div class="w-12 h-12 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white">12</h3>
+                    <p class="text-white/70 text-sm">Completed</p>
+                </div>
+                <div class="analysis-card rounded-xl p-6 text-center">
+                    <div class="w-12 h-12 bg-purple-500/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white">80%</h3>
+                    <p class="text-white/70 text-sm">Success Rate</p>
+                </div>
+                <div class="analysis-card rounded-xl p-6 text-center">
+                    <div class="w-12 h-12 bg-orange-500/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <svg class="w-6 h-6 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white">7</h3>
+                    <p class="text-white/70 text-sm">Day Streak</p>
+                </div>
+            </div>
+
+            <!-- Add New Goal -->
+            <div class="analysis-card rounded-2xl p-8 mb-8">
+                <h3 class="text-2xl font-bold text-white mb-6">🎯 Set New Goal</h3>
+                <form id="goalForm" class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="goalTitle" class="block text-white font-semibold mb-2">Goal Title *</label>
+                        <input type="text" id="goalTitle" name="goalTitle" required 
+                               class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/60 focus:outline-none focus:border-white/40"
+                               placeholder="e.g., Reduce dandruff by 50%">
+                    </div>
+                    <div>
+                        <label for="goalCategory" class="block text-white font-semibold mb-2">Category *</label>
+                        <select id="goalCategory" name="goalCategory" required 
+                                class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:border-white/40">
+                            <option value="">Select category</option>
+                            <option value="scalp-health">Scalp Health</option>
+                            <option value="hair-growth">Hair Growth</option>
+                            <option value="hair-strength">Hair Strength</option>
+                            <option value="routine">Routine Consistency</option>
+                            <option value="appearance">Appearance</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="targetDate" class="block text-white font-semibold mb-2">Target Date *</label>
+                        <input type="date" id="targetDate" name="targetDate" required 
+                               class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:border-white/40">
+                    </div>
+                    <div>
+                        <label for="priority" class="block text-white font-semibold mb-2">Priority</label>
+                        <select id="priority" name="priority" 
+                                class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:border-white/40">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label for="goalDescription" class="block text-white font-semibold mb-2">Description</label>
+                        <textarea id="goalDescription" name="goalDescription" rows="3" 
+                                  class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/60 focus:outline-none focus:border-white/40 resize-none"
+                                  placeholder="Describe your goal in detail..."></textarea>
+                    </div>
+                    <div class="md:col-span-2 text-center">
+                        <button type="submit" 
+                                class="bg-blue-500 hover:bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-200">
+                            Create Goal
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Current Goals -->
+            <div class="analysis-card rounded-2xl p-8 mb-8">
+                <h3 class="text-2xl font-bold text-white mb-6">🎯 Current Goals</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Goal 1 -->
+                    <div class="goal-card bg-white/5 rounded-xl p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="text-white font-bold text-lg">Reduce Dandruff</h4>
+                            <span class="bg-red-500/20 text-red-300 px-2 py-1 rounded text-sm font-semibold">High Priority</span>
+                        </div>
+                        <p class="text-white/90 text-sm mb-4">Target: 90% reduction by March 2024</p>
+                        <div class="mb-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-white text-sm">Progress</span>
+                                <span class="text-green-400 font-semibold">85%</span>
+                            </div>
+                            <div class="w-full bg-white/20 rounded-full h-2">
+                                <div class="bg-green-400 h-2 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-white/70 mb-4">
+                            <span>Started: Jan 15, 2024</span>
+                            <span>Due: Mar 15, 2024</span>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="flex-1 bg-green-500/20 hover:bg-green-500/30 text-green-300 py-2 px-4 rounded-lg font-semibold transition-all duration-200">
+                                Update Progress
+                            </button>
+                            <button class="bg-white/20 hover:bg-white/30 text-white py-2 px-4 rounded-lg transition-all duration-200">
+                                Edit
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Goal 2 -->
+                    <div class="goal-card bg-white/5 rounded-xl p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="text-white font-bold text-lg">Hair Growth</h4>
+                            <span class="bg-blue-500/20 text-blue-300 px-2 py-1 rounded text-sm font-semibold">Medium Priority</span>
+                        </div>
+                        <p class="text-white/90 text-sm mb-4">Target: 2 inches growth in 3 months</p>
+                        <div class="mb-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-white text-sm">Progress</span>
+                                <span class="text-blue-400 font-semibold">60%</span>
+                            </div>
+                            <div class="w-full bg-white/20 rounded-full h-2">
+                                <div class="bg-blue-400 h-2 rounded-full" style="width: 60%"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-white/70 mb-4">
+                            <span>Started: Dec 1, 2023</span>
+                            <span>Due: Mar 1, 2024</span>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="flex-1 bg-green-500/20 hover:bg-green-500/30 text-green-300 py-2 px-4 rounded-lg font-semibold transition-all duration-200">
+                                Update Progress
+                            </button>
+                            <button class="bg-white/20 hover:bg-white/30 text-white py-2 px-4 rounded-lg transition-all duration-200">
+                                Edit
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Goal 3 -->
+                    <div class="goal-card bg-white/5 rounded-xl p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="text-white font-bold text-lg">Routine Consistency</h4>
+                            <span class="bg-green-500/20 text-green-300 px-2 py-1 rounded text-sm font-semibold">Low Priority</span>
+                        </div>
+                        <p class="text-white/90 text-sm mb-4">Target: Daily routine adherence for 30 days</p>
+                        <div class="mb-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-white text-sm">Progress</span>
+                                <span class="text-purple-400 font-semibold">95%</span>
+                            </div>
+                            <div class="w-full bg-white/20 rounded-full h-2">
+                                <div class="bg-purple-400 h-2 rounded-full" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-white/70 mb-4">
+                            <span>Started: Jan 1, 2024</span>
+                            <span>Due: Jan 31, 2024</span>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="flex-1 bg-green-500/20 hover:bg-green-500/30 text-green-300 py-2 px-4 rounded-lg font-semibold transition-all duration-200">
+                                Update Progress
+                            </button>
+                            <button class="bg-white/20 hover:bg-white/30 text-white py-2 px-4 rounded-lg transition-all duration-200">
+                                Edit
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Goal 4 -->
+                    <div class="goal-card bg-white/5 rounded-xl p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="text-white font-bold text-lg">Hair Strength</h4>
+                            <span class="bg-yellow-500/20 text-yellow-300 px-2 py-1 rounded text-sm font-semibold">Medium Priority</span>
+                        </div>
+                        <p class="text-white/90 text-sm mb-4">Target: Reduce breakage by 40%</p>
+                        <div class="mb-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-white text-sm">Progress</span>
+                                <span class="text-orange-400 font-semibold">30%</span>
+                            </div>
+                            <div class="w-full bg-white/20 rounded-full h-2">
+                                <div class="bg-orange-400 h-2 rounded-full" style="width: 30%"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-white/70 mb-4">
+                            <span>Started: Jan 10, 2024</span>
+                            <span>Due: Apr 10, 2024</span>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="flex-1 bg-green-500/20 hover:bg-green-500/30 text-green-300 py-2 px-4 rounded-lg font-semibold transition-all duration-200">
+                                Update Progress
+                            </button>
+                            <button class="bg-white/20 hover:bg-white/30 text-white py-2 px-4 rounded-lg transition-all duration-200">
+                                Edit
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Completed Goals -->
+            <div class="analysis-card rounded-2xl p-8 mb-8">
+                <h3 class="text-2xl font-bold text-white mb-6">🏆 Completed Goals</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-green-500/10 border border-green-500/20 rounded-xl p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <h4 class="text-green-300 font-bold text-lg">Improve Scalp Health</h4>
+                            <span class="text-green-400 text-sm">✓ Completed</span>
+                        </div>
+                        <p class="text-white/90 text-sm mb-3">Achieved 80% improvement in scalp condition</p>
+                        <div class="flex items-center justify-between text-sm text-white/70">
+                            <span>Completed: Dec 15, 2023</span>
+                            <span class="text-green-400 font-semibold">100%</span>
+                        </div>
+                    </div>
+                    <div class="bg-green-500/10 border border-green-500/20 rounded-xl p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <h4 class="text-green-300 font-bold text-lg">Establish Daily Routine</h4>
+                            <span class="text-green-400 text-sm">✓ Completed</span>
+                        </div>
+                        <p class="text-white/90 text-sm mb-3">Successfully maintained routine for 30 days</p>
+                        <div class="flex items-center justify-between text-sm text-white/70">
+                            <span>Completed: Nov 30, 2023</span>
+                            <span class="text-green-400 font-semibold">100%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Goal Categories -->
+            <div class="analysis-card rounded-2xl p-8">
+                <h3 class="text-2xl font-bold text-white mb-6">📋 Goal Categories</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </div>
+                        <h4 class="text-white font-semibold mb-2">Scalp Health</h4>
+                        <p class="text-white/90 text-sm">Focus on dandruff reduction, scalp irritation, and overall scalp condition</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                            </svg>
+                        </div>
+                        <h4 class="text-white font-semibold mb-2">Hair Growth</h4>
+                        <p class="text-white/90 text-sm">Target hair length, thickness, and density improvements</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-purple-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h4 class="text-white font-semibold mb-2">Routine Consistency</h4>
+                        <p class="text-white/90 text-sm">Maintain consistent hair care practices and habits</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white/10 backdrop-blur-md border-t border-white/20 mt-16">
+        <div class="container mx-auto px-4 py-8">
+            <div class="text-center text-white/80">
+                <p>&copy; 2024 Smart Hair Comb. All rights reserved.</p>
+                <div class="mt-4 space-x-4">
+                    <a href="/privacy" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="/terms" class="hover:text-white transition-colors">Terms of Service</a>
+                    <a href="/contact" class="hover:text-white transition-colors">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Goal Form Handling
+        document.getElementById('goalForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Basic validation
+            if (!data.goalTitle || !data.goalCategory || !data.targetDate) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            // Simulate goal creation
+            const submitButton = this.querySelector('button[type="submit"]');
+            submitButton.disabled = true;
+            submitButton.textContent = 'Creating...';
+            
+            setTimeout(() => {
+                alert('Goal created successfully!');
+                this.reset();
+                submitButton.disabled = false;
+                submitButton.textContent = 'Create Goal';
+            }, 1500);
+        });
+
+        // Set minimum date to today
+        document.getElementById('targetDate').min = new Date().toISOString().split('T')[0];
+    </script>
+</body>
+</html>

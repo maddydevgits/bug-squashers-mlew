@@ -353,7 +353,7 @@ def hairstyle_recommendations():
             "- imageUrl: URL path to style image (use /static/images/hairstyles/[style-name].jpg)",
             "",
             "Example format:",
-            '[{"name": "Layered Bob with Side Bangs", "description": "A modern bob with subtle layers and side-swept bangs...", "reasons": ["Adds volume to fine hair", "Softens angular features", "Easy to style"], "stylingTips": "Use a round brush when blow-drying...", "confidence": 85, "tags": ["Professional", "Low Maintenance", "Modern"]}]'
+            '[{"name": "Layered Bob with Side Bangs", "description": "A modern bob with subtle layers and side-swept bangs...", "reasons": ["Adds volume to fine hair", "Softens angular features", "Easy to style"], "stylingTips": "Use a round brush when blow-drying...", "confidence": 85, "tags": ["Professional", "Low Maintenance", "Modern"], "imageUrl": "/static/images/hairstyles/layered-bob.jpg"}]'
         ]
         
         prompt = '\n'.join([part for part in prompt_parts if part])
@@ -378,13 +378,13 @@ def hairstyle_recommendations():
             # If JSON parsing fails, create a fallback response
             recommendations = [
                 {
-                    "name": "Classic Layered Cut",
-                    "description": "A versatile layered style that works well with most face shapes and hair types. This style adds movement and volume while being easy to maintain.",
+                    "name": "Layered Bob with Side Bangs",
+                    "description": "A modern bob with subtle layers and side-swept bangs. This style adds volume and movement while framing the face beautifully.",
                     "reasons": [
                         "Complements most face shapes",
                         "Adds natural volume and movement",
                         "Easy to style and maintain",
-                        "Works well with your hair type"
+                        "Bangs frame the face perfectly"
                     ],
                     "stylingTips": "Use a volumizing mousse and blow-dry with a round brush for best results. Regular trims every 6-8 weeks will maintain the shape.",
                     "confidence": 80,
@@ -392,8 +392,8 @@ def hairstyle_recommendations():
                     "imageUrl": "/static/images/hairstyles/layered-bob.jpg"
                 },
                 {
-                    "name": "Modern Bob with Texture",
-                    "description": "A contemporary bob cut with added texture and layers. This style is perfect for those wanting a fresh, modern look that's still professional.",
+                    "name": "Wavy Bob with Texture",
+                    "description": "A contemporary bob cut with natural waves and added texture. This style is perfect for those wanting a fresh, modern look with movement.",
                     "reasons": [
                         "Creates a youthful, modern appearance",
                         "Adds texture and dimension",
@@ -403,7 +403,7 @@ def hairstyle_recommendations():
                     "stylingTips": "Apply a texturizing spray and use your fingers to create natural waves. Air-dry for a more relaxed look.",
                     "confidence": 75,
                     "tags": ["Modern", "Professional", "Textured"],
-                    "imageUrl": "/static/images/hairstyles/layered-bob.jpg"
+                    "imageUrl": "/static/images/hairstyles/wavy-bob.jpg"
                 },
                 {
                     "name": "Long Layers with Face-Framing",
